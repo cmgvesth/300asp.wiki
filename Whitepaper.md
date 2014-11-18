@@ -37,7 +37,7 @@ It is not allowed to use input redirected from the commandline.
 Approved format:
 $ program.py -a input.file -o value -b cutoff
 
-Diapproved format:
+Disapproved format:
 $ program.py < input.file
 ```
 
@@ -64,20 +64,21 @@ parser.add_argument('-action' , "-a", required=True, default = "test", choices=[
 
 ## Error handling
 Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
-Having said that, some error handlings are always useful.
-Verifying the format of inputs is crusual to a proper data manipulation code. 
-These verifications is mostly about checking the assumptions you already have about the data.
-You expect the input to be a file, python has modules for this so that is easy anough. 
+Having said that, some error handling is always useful.
+Verifying the format of inputs is crucial to a proper data manipulation code. 
+These verifications are mostly about checking the assumptions you already have about the data.
+You expect the input to be a file, python has modules for this so that is easy enough. 
 You expect the file to be a FASTA, TAB or other format - these sort of check are a little more tricky and we will make reusable functions for this. 
-## Commenting style and frequenzy
+You expect some of the fields in the data to be DNA sequences and other to be numbers - again, this is something that will have to be checked for a lot of codes and we should make reusable functions for this.
+## Commenting style and frequency
 
 All scripts must have in-line comments.
-All scripts must have an initial comment section describing the use of the progra, input and output format examples. 
+All scripts must have an initial comment section describing the use of the program, input and output format examples. 
 Comments may not be written at the end of code lines.
-In line comments should be followed by a tail of dash characters for increased visability.
+In line comments should be followed by a tail of dash characters for increased visibility.
 Primary sections of the code should be marked with character lines (-).
 Functions should be marked with character lines (#).
-For sections of codes or loops, multi line comments should be put at the beginning of the code to explain the general function of the code. 
+For sections of codes or loops, multi-line comments should be put at the beginning of the code to explain the general function of the code. 
 Add comments for TO DO items. 
 
 ```
