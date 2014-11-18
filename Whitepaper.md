@@ -1,4 +1,3 @@
-# Introduction
 This is the whitepaper manual for the 300asp project.
 The document includes information on how to write code for the project.
 
