@@ -1,5 +1,3 @@
-# Commandline arguments  
-
 All scripts must take input as commandlline arguments. 
 It is not allowed to use input redirected from the commandline.
 
