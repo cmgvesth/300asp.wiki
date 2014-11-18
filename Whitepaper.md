@@ -14,7 +14,7 @@ Oh, please. Think of it like this: software development is like a conversation. 
 
 Happy coding, and please ask for help if you find you need it! We are a community of developers, and we love to help.
 
-The following document include instructions on:
+The whitepaper covers instructions on:
 - [Variable and file naming](Variable-and-file-naming)
 - [Command-line arguments](Commandline-arguments)
 - [Commenting style and frequency](Commenting-style-and-frequency)
