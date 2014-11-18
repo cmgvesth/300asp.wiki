@@ -18,7 +18,8 @@ Happy coding, and please ask for help if you find you need it! We are a communit
 The following document include instructions on:
 - variable and file naming
 - commandline arguments
-- commenting style and frequenzy
+- commenting style and frequency
+- script progress statements
 - error handling
 - function testing
 
@@ -62,14 +63,7 @@ parser.add_argument('-action' , "-a", required=True, default = "test", choices=[
 					"-load\t: Read files and verify formats followed by storing data in MySQL tables\n")
 ```
 
-## Error handling
-Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
-Having said that, some error handling is always useful.
-Verifying the format of inputs is crucial to a proper data manipulation code. 
-These verifications are mostly about checking the assumptions you already have about the data.
-You expect the input to be a file, python has modules for this so that is easy enough. 
-You expect the file to be a FASTA, TAB or other format - these sort of check are a little more tricky and we will make reusable functions for this. 
-You expect some of the fields in the data to be DNA sequences and other to be numbers - again, this is something that will have to be checked for a lot of codes and we should make reusable functions for this.
+
 ## Commenting style and frequency
 
 All scripts must have in-line comments.
@@ -86,7 +80,7 @@ Approved format:
 #!/usr/bin/python
 
 #------------------------------------------------------------------
-# Imports -> this is a primary sections commennt
+# Imports -> this is a primary sections comment
 #------------------------------------------------------------------
 
 #######################################################################
@@ -108,3 +102,36 @@ j -= 1
 
 # TO DO : add check for number of fields in TAB line
 ```
+## Script progress statements
+Progress statements are the text written to the screen when the script is running. 
+If a script contains multiple parts or runs for a considerable time these statements are useful. 
+It is also good to initially show the user what values have been stored from the user input, such as showing which file name is stored as the input. 
+This both allows the user to check that they did the input they intended and lets you debug your code. 
+For this project we will use labels to mark what sort of statement is being shown.
+
+```
+# WARNING: this sequence only contains A, C, T and G, might be DNA and not protein
+# ERROR: this sequence is protein and not DNA
+# INFO: now processing protein FASTA file
+
+#--------------------------------------------------------------
+# ARGUMENTS :
+# source	:/home/tcve/Aspergillus_aculeatus_ATCC16872_v1.1_[Aspac1]/
+# filetype	:dir
+# action	:test
+# prefix	:None
+# Database	:aspminedb
+# Organism key	:None
+#--------------------------------------------------------------
+```
+
+## Error handling
+Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
+Having said that, some error handling is always useful.
+Verifying the format of inputs is crucial to a proper data manipulation code. 
+These verifications are mostly about checking the assumptions you already have about the data.
+- You expect the input to be a file, python has modules for this so that is easy enough. 
+- You expect the file to be a FASTA, TAB or other format - these sort of check are a little more tricky and we will make reusable functions for this. 
+- You expect some of the fields in the data to be DNA sequences and other to be numbers - again, this is something that will have to be checked for a lot of codes and we should make reusable functions for this.
+
+When checking for errors decide what is to be considered a fatal error. Such problems could be s DNA sequence where a amino acid sequence is mandatory. Warnings are non fatal errors, such as ambiguous bases in DNA like `N`. When the program encounters a fatal error, use `sys.exit("# ERROR: error message")` to kill the script. Do not let the code try to fix the data, handling problems like that will mask possible problems with the data usually arising when the assumptions about the data do not hold.  
