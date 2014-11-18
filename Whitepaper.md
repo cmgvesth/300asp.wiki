@@ -2,13 +2,6 @@
 This is the whitepaper manual for the 300asp project.
 The document includes information on how to write code for the project.
 
-Instructions include rules on:
-- commandline arguments
-- commenting style and frequenzy
-- error handling
-- function testing
-- variable naming 
-
 ## Share Early, Share Often!
 The 300asp project is both a biological and coding project but the main forcus is on the biological nowledge. 
 For this reason, coding should not be in the way and all initiatives must be towards making coding easier and more efficient.
@@ -22,20 +15,23 @@ Oh, please. Think of it like this: software development is like a conversation. 
 
 Happy coding, and please ask for help if you find you need it! We are a community of developers, and we love to help.
 
+The following document include instructions on:
+- variable and file naming
+- commandline arguments
+- commenting style and frequenzy
+- error handling
+- function testing
 
-## Error handling
-Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
-Having said that, some error handlings are always useful.
-Verifying the format of inputs is crusual to a proper data manipulation code. 
-These verifications is mostly about checking the assumptions you already have about the data.
-You expect the input to be a file, python has modules for this so that is easy anough. 
-You expect the file to be a FASTA, TAB or other format - these sort of check are a little more tricky and we will make reusable functions for this. 
+## Variable and file naming
+All programs must use functionally meaningful variable names, names like `i` and `x` may be used as counters if the counting loop spans less than 10 lines of code (not comments). Otherwise counters must be named to reflect what they are counting, for example `seq_counter` or `total_seq_counter`.
+Variable names may include underscores `seq_counter` or "camel" letters `seqCounter`.
 
+Naming of scripts and files should reflect the use of the file. The word `utils` is reserved for python functions of generic use. This includes argument parsers, format checkers and so on. It will be a joined effort to make sure these parsers are up to data and use descriptive function names as well as comments. 
 
 ## Commandline arguments 
 
 All scripts must take input as commandlline arguments. 
-It is not allowed to use input redicreted from the commandline.
+It is not allowed to use input redirected from the commandline.
 
 ```
 Approved format:
@@ -44,6 +40,35 @@ $ program.py -a input.file -o value -b cutoff
 Diapproved format:
 $ program.py < input.file
 ```
+
+For this project we will be using the module `argparse` with some slight customization. A special formatter and argument parser has been constructed to help wrap help text and display help information when no commandline argument is used or when a required argument is not used. These functions are not part of the standard argparse. The custom classes can be found in utilsArgparse.py (https://github.com/cmgvesth/300asp/blob/master/db_mysql/utilsArgparse.py)
+
+Custom CustomArgumentParser and SmartFormatter: Classes for custom argument parser.
+To include these in code import using the following:
+```from utilsArgparse import *```
+To use the custom parser create argument parser as follows:
+```
+parser = CustomArgumentParser(
+	formatter_class=SmartFormatter, 
+	description="Load data into local mysql database", 
+	usage='%(prog)s -filetype filetype -action action -source filename\n')
+```
+
+To make use of the SmartFormatter add a "R|" to the beginning of the help text for each argument:
+```
+parser.add_argument('-action' , "-a", required=True, default = "test", choices=['load', 'test'],
+					help='R|Test or test and load data\n'
+					"-test\t: Read files and verify formats\n"
+					"-load\t: Read files and verify formats followed by storing data in MySQL tables\n")
+```
+
+## Error handling
+Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
+Having said that, some error handlings are always useful.
+Verifying the format of inputs is crusual to a proper data manipulation code. 
+These verifications is mostly about checking the assumptions you already have about the data.
+You expect the input to be a file, python has modules for this so that is easy anough. 
+You expect the file to be a FASTA, TAB or other format - these sort of check are a little more tricky and we will make reusable functions for this. 
 ## Commenting style and frequenzy
 
 All scripts must have in-line comments.
