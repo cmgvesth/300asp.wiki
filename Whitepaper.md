@@ -17,11 +17,11 @@ Happy coding, and please ask for help if you find you need it! We are a communit
 
 The following document include instructions on:
 - [Variable and file naming](Variable-and-file-naming)
-- commandline arguments
-- commenting style and frequency
-- script progress statements
-- error handling
-- function testing
+- [Command-line arguments](Commandline-arguments)
+- [Commenting style and frequency](Commenting-style-and-frequency)
+- [Script progress statements](Script-progress-statements---stdout)
+- [Error handling](Error-handling)
+- [Function testing](Function-testing)
 
 
 
