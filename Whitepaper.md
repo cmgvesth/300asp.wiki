@@ -37,13 +37,13 @@ You expect the file to be a FASTA, TAB or other format - these sort of check are
 All scripts must take input as commandlline arguments. 
 It is not allowed to use input redicreted from the commandline.
 
-
-`Approved format:
+```
+Approved format:
 $ program.py -a input.file -o value -b cutoff
 
 Diapproved format:
-$ program.py < input.file`
-
+$ program.py < input.file
+```
 ## Commenting style and frequenzy
 
 All scripts must have in-line comments.
@@ -55,7 +55,8 @@ Functions should be marked with character lines (#).
 For sections of codes or loops, multi line comments should be put at the beginning of the code to explain the general function of the code. 
 Add comments for TO DO items. 
 
-`Approved format:
+```
+Approved format:
 #!/usr/bin/python
 
 #------------------------------------------------------------------
@@ -79,4 +80,5 @@ while(i<j):
 	j-= 1
 j -= 1	
 
-# TO DO : add check for number of fields in TAB line`
+# TO DO : add check for number of fields in TAB line
+```
