@@ -1,3 +1,4 @@
+# Introduction
 This is the whitepaper manual for the 300asp project.
 The document includes information on how to write code for the project.
 
@@ -8,9 +9,7 @@ Instructions include rules on:
 - function testing
 - variable naming 
 
-#--------------------------------------
-Share Early, Share Often!
-#--------------------------------------
+## Share Early, Share Often!
 The 300asp project is both a biological and coding project but the main forcus is on the biological nowledge. 
 For this reason, coding should not be in the way and all initiatives must be towards making coding easier and more efficient.
 A great way to ensure this is to get help on the project you are working on.
@@ -24,9 +23,7 @@ Oh, please. Think of it like this: software development is like a conversation. 
 Happy coding, and please ask for help if you find you need it! We are a community of developers, and we love to help.
 
 
-####################################
-Error handling
-####################################
+## Error handling
 Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
 Having said that, some error handlings are always useful.
 Verifying the format of inputs is crusual to a proper data manipulation code. 
@@ -35,24 +32,19 @@ You expect the input to be a file, python has modules for this so that is easy a
 You expect the file to be a FASTA, TAB or other format - these sort of check are a little more tricky and we will make reusable functions for this. 
 
 
-####################################
-Commandline arguments 
-####################################
+## Commandline arguments 
 
 All scripts must take input as commandlline arguments. 
 It is not allowed to use input redicreted from the commandline.
 
-#--------------------------------------
-Approved format:
+
+`Approved format:
 $ program.py -a input.file -o value -b cutoff
 
 Diapproved format:
-$ program.py < input.file
-#--------------------------------------
+$ program.py < input.file`
 
-####################################
-Commenting style and frequenzy
-####################################
+## Commenting style and frequenzy
 
 All scripts must have in-line comments.
 All scripts must have an initial comment section describing the use of the progra, input and output format examples. 
@@ -63,8 +55,7 @@ Functions should be marked with character lines (#).
 For sections of codes or loops, multi line comments should be put at the beginning of the code to explain the general function of the code. 
 Add comments for TO DO items. 
 
-#--------------------------------------
-Approved format:
+`Approved format:
 #!/usr/bin/python
 
 #------------------------------------------------------------------
@@ -88,6 +79,4 @@ while(i<j):
 	j-= 1
 j -= 1	
 
-# TO DO : add check for number of fields in TAB line
-#--------------------------------------
-
+# TO DO : add check for number of fields in TAB line`
