@@ -16,13 +16,12 @@ Oh, please. Think of it like this: software development is like a conversation. 
 Happy coding, and please ask for help if you find you need it! We are a community of developers, and we love to help.
 
 The following document include instructions on:
-- variable and file naming
+- [Variable and file naming](https://github.com/cmgvesth/300asp/wiki/Variable-and-file-naming/)
 - commandline arguments
 - commenting style and frequency
 - script progress statements
 - error handling
 - function testing
-
 
 
 
