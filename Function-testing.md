@@ -1,3 +1,5 @@
+Overall [whitepaper](https://github.com/cmgvesth/300asp/wiki/Whitepaper).
+
 The concept of function testing is derived from some of the ideas behind test-driven development. 
 The underlying idea is that each function or script has a know behavior under some assumptions. 
 When writing the function the developer already knows what the function is supposed to do with a specific input. 
