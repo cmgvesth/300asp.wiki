@@ -1,3 +1,5 @@
+Overall [whitepaper](https://github.com/cmgvesth/300asp/wiki/Whitepaper).
+
 Progress statements are the text written to the screen when the script is running. 
 If a script contains multiple parts or runs for a considerable time these statements are useful. 
 It is also good to initially show the user what values have been stored from the user input, such as showing which file name is stored as the input. 
