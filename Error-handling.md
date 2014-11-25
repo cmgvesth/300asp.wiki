@@ -1,3 +1,5 @@
+Overall [whitepaper](https://github.com/cmgvesth/300asp/wiki/Whitepaper).
+
 Handling errors in code can mean many things and the importance of different error handles depend on the individual project. 
 Having said that, some error handling is always useful.
 Verifying the format of inputs is crucial to a proper data manipulation code. 
