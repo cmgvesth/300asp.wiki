@@ -1,3 +1,5 @@
+Overall [whitepaper](https://github.com/cmgvesth/300asp/wiki/Whitepaper).
+
 All scripts must have in-line comments.
 All scripts must have an initial comment section describing the use of the program, input and output format examples. 
 Comments may not be written at the end of code lines.
