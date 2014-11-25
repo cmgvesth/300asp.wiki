@@ -1,3 +1,5 @@
+Overall [whitepaper](https://github.com/cmgvesth/300asp/wiki/Whitepaper).
+
 All scripts must take input as commandlline arguments. 
 It is not allowed to use input redirected from the commandline.
 
