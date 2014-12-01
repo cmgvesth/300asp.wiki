@@ -6,7 +6,7 @@ The 300asp project is both a biological and coding project but the main focus is
 For this reason, coding should not be in the way and all initiatives must be towards making coding easier and more efficient.
 A great way to ensure this is to get help on the project you are working on.
 Getting help on your code is mush easier when common structures are standardised. 
-Allowing people to look at your code early on also makes it easier or people to help and understand your line of thought. 
+Allowing people to look at your code early on also makes it easier for people to help and understand your line of thought. 
 This will allow you to catch oversights and common mistakes earl in the process and save you time in the long run. 
 
 "But, my code's not ready!"
