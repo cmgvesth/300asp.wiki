@@ -7,4 +7,4 @@ By hard-coding input and output data examples each function can be tested on the
 If the function runs perfectly with he test data and not on the actual data, there is something wrong with the assumptions for the input. 
 
 Each function should have a corresponding test function with hard coded input and output examples. 
-Testing the function is a separate stage does not exclude the need to test the output of the function when run on the actual data. It simply highlights that if the function runs on its own data and not the new data, the new data does not full fill the assumptions.  
+Testing the function is a separate stage does not exclude the need to test the output of the function when run on the actual data. It simply highlights that if the function runs on its own data and not the new data, the new data does not fulfill the assumptions.  
