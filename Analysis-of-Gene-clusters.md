@@ -1,4 +1,4 @@
-# Database preprocessing part
+# Gene cluster analysis
 
 ## How to connect from antismash to blast results?
 * The inner select statement joins the organism and antismash table based on org_id and adds the organism name from org table
@@ -37,7 +37,7 @@ on tb.sm_protein_id = ta.sm_protein_id and ta.max_pident = tb.blast_pident and t
 ## New stuff
 
 * These next lines are just based on each other, that's why I post them all
-* This basically looks up if we have antismash hits for our blast results we had from antiblast, if there is NULL it means the best hit for that organism is no gene cluster!
+* This basically looks up if we have antismash hits for our blast results we had from antiblast, if there is NULL it normally means the best hit for that organism is not a gene cluster, but right now we do not have all antismash results in the database, so that is represented by NULL
 
 ```
 select blast_sseq_jg1, blast_sseq_jg2, organism.org_id from antiblast left join organism on (blast_sseq_jg1 = organism.name);
