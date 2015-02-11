@@ -42,10 +42,14 @@ join blast on (sm_protein_id = blast_qseq_jg2 and blast_qseq_jg1 = name);
 CREATE TABLE antiblast as 
 select tb.*, max_pident from antitmp3 as tb
 inner join(
-	select sm_protein_id, blast_sseq_jg1,
- max(blast_pident) as max_pident from antitmp3 group by sm_protein_id, blast_sseq_jg1
+select sm_protein_id, blast_sseq_jg1,
+max(blast_pident) as max_pident 
+from antitmp3 
+group by sm_protein_id, blast_sseq_jg1
 ) as ta
-on tb.sm_protein_id = ta.sm_protein_id and ta.max_pident = tb.blast_pident and tb.blast_sseq_jg1 = ta.blast_sseq_jg1;
+on tb.sm_protein_id = ta.sm_protein_id and 
+ta.max_pident = tb.blast_pident and 
+tb.blast_sseq_jg1 = ta.blast_sseq_jg1;
 ```
 
 ## New stuff
@@ -54,9 +58,25 @@ on tb.sm_protein_id = ta.sm_protein_id and ta.max_pident = tb.blast_pident and t
 * This basically looks up if we have antismash hits for our blast results we had from antiblast, if there is NULL it normally means the best hit for that organism is not a gene cluster, but right now we do not have all antismash results in the database, so that is represented by NULL
 
 ```
-select blast_sseq_jg1, blast_sseq_jg2, organism.org_id from antiblast left join organism on (blast_sseq_jg1 = organism.name);
+select blast_sseq_jg1, blast_sseq_jg2, organism.org_id 
+from antiblast 
+left join organism on (blast_sseq_jg1 = organism.name);
 
- select * from (select blast_sseq_jg1, blast_sseq_jg2, organism.org_id as orgid from antiblast left join organism on (blast_sseq_jg1 = organism.name)) as ta left join antismash on blast_sseq_jg2 = antismash.sm_protein_id and ta.orgid = antismash.org_id;
+select * from (
+select blast_sseq_jg1, blast_sseq_jg2, organism.org_id as orgid 
+from antiblast 
+left join organism on (blast_sseq_jg1 = organism.name)
+) as ta 
+left join antismash on blast_sseq_jg2 = antismash.sm_protein_id and 
+ta.orgid = antismash.org_id;
 
- select ta.blast_sseq_jg1, ta.blast_sseq_jg2, ta.blast_qseq_id, antismash.sm_protein_id, antismash.org_id from (select blast_sseq_jg1, blast_sseq_jg2, blast_qseq_id, organism.org_id as orgid from antiblast left join organism on (blast_sseq_jg1 = organism.name)) as ta left join antismash on blast_sseq_jg2 = antismash.sm_protein_id and ta.orgid = antismash.org_id;
+select ta.blast_sseq_jg1, ta.blast_sseq_jg2, ta.blast_qseq_id, 
+antismash.sm_protein_id, antismash.org_id 
+from (
+select blast_sseq_jg1, blast_sseq_jg2, blast_qseq_id, organism.org_id as orgid 
+from antiblast 
+left join organism on (blast_sseq_jg1 = organism.name)
+) as ta 
+left join antismash on blast_sseq_jg2 = antismash.sm_protein_id and 
+ta.orgid = antismash.org_id;
 ```
